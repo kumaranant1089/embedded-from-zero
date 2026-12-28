@@ -1,31 +1,31 @@
 # embedded-from-zero
 
-My public learning log for embedded systems, built from first principles. I study electronics fundamentals and build small ESP32 projects side by side; edge AI comes later.
+My public learning log for embedded systems, built from first principles: electronics fundamentals and small ESP32 projects, side by side.
 
-**Now:** ratio and proportion on the theory side, first ESP32 sketches in the [Wokwi simulator](wokwi/) on the build side.
+## About me
+
+I'm Anant Kumar, a final-year Electronics and Communication Engineering student at Delhi Technological University, graduating in 2027. I want to build the hardware and firmware inside drones, electric vehicles and robots. Drones are my favourite.
+
+In my fifth semester I was part of a team that designed a 2.4 GHz microstrip patch antenna on FR-4. We simulated it in ANSYS HFSS, fabricated it in-house and tested it on a Keysight FieldFox VNA.
+
+### Why embedded
+
+For years I heard people tell me which path to take, but I never knew what I actually wanted. Then a scene from *Kingdom of Heaven* stuck with me: King Baldwin says that when you stand before God, you can't say you did something because others told you to. My path is my responsibility.
+
+So I chose embedded systems, because I genuinely like building things. In my second semester we built Arduino projects in a course, and I loved it, but I let it go. Now I'm coming back to it, starting from the basics.
+
+I don't just want a job. I want to become an engineer I can honestly call capable.
+
+## What I'm building
+
+**Battery Guard:** a board that measures a battery's voltage, current and temperature, and switches the load off when something is unsafe. Drones and electric vehicles need the same kind of protection. I'm at the start: my first ESP32 sketches, in the [Wokwi simulator](wokwi/).
 
 ## How I work
 
 - **Predict, simulate, explain.** I calculate every result on paper first, check it in a simulator (Falstad for circuits, Wokwi for ESP32 code, real parts on a breadboard later) and explain any gap.
 - **Units on every line.** Every calculation carries its units and ends with a dimensional check.
 - **Gates, not dates.** Each phase ends with a test, and I move on only after passing it.
-- **My own code.** AI is my tutor and reviewer; it doesn't write my code.
-
-## The project: Battery Guard
-
-A board that measures a battery's voltage, current and temperature, switches the load off when something is unsafe, and shows the readings on a phone. Drones and electric vehicles need the same kind of protection. I'm building it in seven steps:
-
-| # | Step | Where | Status |
-| --- | --- | --- | --- |
-| 1 | Press counter that counts every press exactly once | Wokwi | In progress |
-| 2 | Voltage meter | Wokwi and Falstad | Planned |
-| 3 | Fan switch with three speeds | Real parts | Planned |
-| 4 | Real battery meter | Breadboard | Planned |
-| 5 | Guard logic: cut the load on a fault | Breadboard | Planned |
-| 6 | My own PCB | KiCad | Planned |
-| 7 | Phone dashboard over Wi-Fi | ESP32 | Planned |
-
-On the way there I do a set of 28 small exercises. Their list and my notes are in [`wokwi/`](wokwi/).
+- **My own code.** I write the sketches myself, and I note where I started from a template.
 
 ## Log
 
@@ -43,28 +43,3 @@ On the way there I do a set of 28 small exercises. Their list and my notes are i
 | 2 | Series resistor for a red LED at about 5 mA from a 3.3 V pin | 260 Ω → 270 Ω (E12) → 4.8 mA, assuming Vf = 2.0 V | 5.81 mA | Falstad's LED drops 1.73 V, not 2.0 V, so the resistor sees more voltage. Take Vf from the datasheet of the actual LED. | [screenshot](proof/day01-led-270ohm-falstad.png) |
 
 Screenshots live in [`proof/`](proof/).
-
-## Roadmap
-
-**Foundations (current, alongside the builds)**
-
-1. Engineering maths toolkit: SI prefixes, scientific notation, estimation, dimensional analysis
-2. Physics of electricity: charge, field, potential, current, resistance, power
-3. DC circuit analysis: KCL and KVL, nodal and mesh, Thevenin and Norton
-4. Capacitors, inductors and transients
-5. AC and signals: phasors, impedance, RC filters, decibels
-6. Semiconductors: PN junction, diodes, BJT, MOSFET, CMOS
-7. Analog essentials: op-amps, regulators, batteries, sensors
-8. Digital logic, ADC and DAC
-
-**Embedded:** C for embedded systems, microcontroller peripherals (GPIO, timers, interrupts, ADC, DMA), UART, SPI, I2C and CAN, FreeRTOS, schematics and PCB basics, debugging with a scope and logic analyzer.
-
-**Edge AI:** signals and DSP, machine learning basics, TinyML on microcontrollers (quantization, latency, memory and power).
-
-## Why I started
-
-For years I heard people tell me which path to take, but I never knew what I actually wanted. Then a scene from *Kingdom of Heaven* stuck with me: King Baldwin says that when you stand before God, you can't say you did something because others told you to. My path is my responsibility.
-
-So I chose embedded systems, because I genuinely like building things. In my second semester we built Arduino projects in a course, and I loved it, but I let it go. Now I'm coming back to it, starting from the basics.
-
-I don't just want a job. I want to become an engineer I can honestly call capable.
