@@ -1,15 +1,41 @@
 # embedded-from-zero
 
-My public learning log for embedded systems, built from first principles: electronics fundamentals first, then C and microcontrollers, then edge AI.
+My public learning log for embedded systems, built from first principles. I study electronics fundamentals and build small ESP32 projects side by side; edge AI comes later.
+
+**Now:** ratio and proportion on the theory side, first ESP32 sketches in the [Wokwi simulator](wokwi/) on the build side.
 
 ## How I work
 
-- **Predict, simulate, explain.** I calculate every result on paper first, check it in a simulator (Falstad now, real parts on a breadboard later) and explain any gap.
+- **Predict, simulate, explain.** I calculate every result on paper first, check it in a simulator (Falstad for circuits, Wokwi for ESP32 code, real parts on a breadboard later) and explain any gap.
 - **Units on every line.** Every calculation carries its units and ends with a dimensional check.
 - **Gates, not dates.** Each phase ends with a test, and I move on only after passing it.
 - **My own code.** AI is my tutor and reviewer; it doesn't write my code.
 
+## The project: Battery Guard
+
+A board that measures a battery's voltage, current and temperature, switches the load off when something is unsafe, and shows the readings on a phone. Drones and electric vehicles need the same kind of protection. I'm building it in seven steps:
+
+| # | Step | Where | Status |
+| --- | --- | --- | --- |
+| 1 | Press counter that counts every press exactly once | Wokwi | In progress |
+| 2 | Voltage meter | Wokwi and Falstad | Planned |
+| 3 | Fan switch with three speeds | Real parts | Planned |
+| 4 | Real battery meter | Breadboard | Planned |
+| 5 | Guard logic: cut the load on a fault | Breadboard | Planned |
+| 6 | My own PCB | KiCad | Planned |
+| 7 | Phone dashboard over Wi-Fi | ESP32 | Planned |
+
+On the way there I do a set of 28 small exercises. Their list and my notes are in [`wokwi/`](wokwi/).
+
 ## Log
+
+### Firmware
+
+| # | Exercise | Predicted | Happened | Why the gap | Code |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Print two lines, then `delay(3000)`, in `loop` | 3 prints in 10 s | 4 prints, at 0, 3, 6 and 9 s | The board prints before it waits, so the first print comes at 0 s. | [sketch](wokwi/00-serial-hello/00-serial-hello.ino) |
+
+### Circuits
 
 | # | Exercise | Calculated | Simulated (Falstad) | Why the gap | Proof |
 | --- | --- | --- | --- | --- | --- |
@@ -20,7 +46,7 @@ Screenshots live in [`proof/`](proof/).
 
 ## Roadmap
 
-**Foundations (current)**
+**Foundations (current, alongside the builds)**
 
 1. Engineering maths toolkit: SI prefixes, scientific notation, estimation, dimensional analysis
 2. Physics of electricity: charge, field, potential, current, resistance, power
