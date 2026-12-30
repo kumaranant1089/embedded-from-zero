@@ -34,6 +34,7 @@ I don't just want a job. I want to become an engineer I can honestly call capabl
 | # | Exercise | Predicted | Happened | Why the gap | Code |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Print two lines, then `delay(3000)`, in `loop` | 3 prints in 10 s | 4 prints, at 0, 3, 6 and 9 s | The board prints before it waits, so the first print comes at 0 s. | [sketch](wokwi/00-serial-hello/00-serial-hello.ino) |
+| 1 | Blink an LED on pin 26 through a 220 Ω resistor | On for 1 s, then off | Looked always on | No delay after `LOW`, so the loop turned it back on too fast to see. A second delay fixed it. | [sketch](wokwi/01-blink/01-blink.ino), [notes and photo](wokwi/README.md#1-blink) |
 
 ### Circuits
 
