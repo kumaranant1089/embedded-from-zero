@@ -81,6 +81,27 @@ Before writing it, I worked out where the variable has to go:
 
 **What I learned:** `count = count + 1` isn't an equation. It takes the number out, adds 1 and puts it back. After a reset the count starts from 1 again, because it's kept in RAM. The program stays, because it's in flash.
 
+## 4. Traffic light
+
+One board, three LEDs: green for 5 seconds, yellow for 2, red for 5, then green again.
+
+![ESP32 simulation at 13.18 seconds: three LEDs with their own resistors, and only the green one is lit](04-traffic-light/simulation.png)
+
+Code: [`04-traffic-light.ino`](04-traffic-light/04-traffic-light.ino)
+
+**Wiring:** green on pin 26, yellow on pin 27, red on pin 14. Each LED has its own 220 Ω resistor, and all three share one GND.
+
+**Goal:** one light on at every moment.  
+**Happened:** my first version had a dark second after every colour.  
+**Why:** I had kept a delay after every `LOW`, as in Blink. The board waited there while all three LEDs were off. I removed those three delays, so the next light turns on as soon as the last one goes off.
+
+**Check:** one round is 5 + 2 + 5 = 12 s. The picture is at 13.18 s, which is 1.18 s into the second round, so green should be on. It is.
+
+Two more things I learned:
+
+- I named the pins with `const int`. Moving the red wire to another pin used to mean changing three lines. Now it's one.
+- In Blink, a missing delay after `LOW` was a bug, because the same LED turned on again at once. Here a different LED comes next, so green stays off for 7 s: the yellow and red delays together.
+
 ## What the simulator can't show
 
 - Wokwi has only basic analog simulation, so I build voltage dividers in Falstad and later on a breadboard.
