@@ -61,6 +61,26 @@ Code: [`02-heartbeat.ino`](02-heartbeat/02-heartbeat.ino)
 
 **What I learned:** the total sets the speed, and how I split it sets the pattern. I picked 150 ms for the quick steps, so the rest is 1000 − 3 × 150 = 550 ms.
 
+## 3. Blink counter
+
+The same circuit again, but now the board remembers something: it counts its own blinks and prints the number each time the LED turns on.
+
+![ESP32 simulation at 7.67 seconds: the LED is off and the serial output shows 1, 2, 3, 4](03-blink-counter/simulation.png)
+
+Code: [`03-blink-counter.ino`](03-blink-counter/03-blink-counter.ino)
+
+**What it does:** the LED is on for 1 second and off for 1 second. One pass of `loop` is one blink, so the count goes up by one every 2 seconds.  
+**Happened:** it worked on the first run. The numbers come at 0, 2, 4 and 6 s, so at 7.67 s the last number is 4 and the LED is off, as the picture shows.
+
+Before writing it, I worked out where the variable has to go:
+
+| Where `int count = 0;` is | What gets printed | Why |
+| --- | --- | --- |
+| Above `setup`, outside `loop` | 1, 2, 3, 4 | It is created once, so it keeps its value from one pass to the next. |
+| First line inside `loop` | 1, 1, 1, 1 | It is created again at 0 in every pass, so the old count is lost. |
+
+**What I learned:** `count = count + 1` isn't an equation. It takes the number out, adds 1 and puts it back. After a reset the count starts from 1 again, because it's kept in RAM. The program stays, because it's in flash.
+
 ## What the simulator can't show
 
 - Wokwi has only basic analog simulation, so I build voltage dividers in Falstad and later on a breadboard.

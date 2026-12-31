@@ -36,6 +36,7 @@ I don't just want a job. I want to become an engineer I can honestly call capabl
 | 0 | Print two lines, then `delay(3000)`, in `loop` | 3 prints in 10 s | 4 prints, at 0, 3, 6 and 9 s | The board prints before it waits, so the first print comes at 0 s. | [sketch](wokwi/00-serial-hello/00-serial-hello.ino) |
 | 1 | Blink an LED on pin 26 through a 220 Ω resistor | On for 1 s, then off | Looked always on | No delay after `LOW`, so the loop turned it back on too fast to see. A second delay fixed it. | [sketch](wokwi/01-blink/01-blink.ino), [notes and photo](wokwi/README.md#1-blink) |
 | 2 | Heartbeat: two quick blinks, then a rest | Target: 60 beats a minute | First version ran at about 13 | One beat is the sum of all four delays, including the rest. Mine added up to 4500 ms instead of 1000 ms. | [sketch](wokwi/02-heartbeat/02-heartbeat.ino), [notes](wokwi/README.md#2-heartbeat) |
+| 3 | Blink counter: count every blink and print it | 1, 2, 3, 4, one number per blink | Matched: 4 on screen at 7.67 s, LED off | No gap. The count is created outside `loop`, so it isn't reset to 0 in every pass. | [sketch](wokwi/03-blink-counter/03-blink-counter.ino), [notes and picture](wokwi/README.md#3-blink-counter) |
 
 ### Circuits
 
