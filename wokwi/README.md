@@ -40,6 +40,27 @@ Two more things I learned:
 - The 3V3 pin can't blink an LED, because it always gives 3.3 V. A numbered pin like 26 can, because the code can switch it between 3.3 V and 0 V.
 - I removed a semicolon on purpose to see the error. It gave me the line number and what was missing, so now I know how to read one.
 
+## 2. Heartbeat
+
+The same circuit as Blink, with a new pattern: two quick blinks, then a rest, like a heart at about 60 beats a minute. Many devices use an LED like this to show that the program is still running.
+
+Code: [`02-heartbeat.ino`](02-heartbeat/02-heartbeat.ino)
+
+**Goal:** 60 beats a minute. 60,000 ms ÷ 60 = 1000 ms for one full beat.  
+**Happened:** my first version took 4500 ms per beat, about 13 beats a minute.  
+**Why:** one beat is the sum of all four delays, and the rest is one of them. Here is how I got there:
+
+| On, off, on, rest (ms) | One beat | Beats per minute | What it looked like |
+| --- | --- | --- | --- |
+| 500, 500, 500, 3000 | 4500 ms | 13 | Right pattern, far too slow |
+| 250, 250, 250, 3000 | 3750 ms | 16 | Quicker blinks, same long rest |
+| 250, 250, 250, 1000 | 1750 ms | 34 | Better, but I had set the rest to 1000 ms, not the whole beat |
+| 250, 250, 250, 250 | 1000 ms | 60 | Right speed, but it looked like a plain blink |
+| 150, 150, 150, 500 | 950 ms | 63 | Clear heartbeat, but 50 ms short |
+| 150, 150, 150, 550 | 1000 ms | 60 | Two quick blinks, then a clear rest |
+
+**What I learned:** the total sets the speed, and how I split it sets the pattern. I picked 150 ms for the quick steps, so the rest is 1000 − 3 × 150 = 550 ms.
+
 ## What the simulator can't show
 
 - Wokwi has only basic analog simulation, so I build voltage dividers in Falstad and later on a breadboard.
